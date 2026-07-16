@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перший міжнародний турнір Náboj Physics в Україні</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons Library -->
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4ff',
+                            100: '#dbe5ff',
+                            250: '#b0c6ff',
+                            600: '#1e3a8a',
+                            700: '#172d6b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900 leading-normal">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] space-y-2 pointer-events-none"></div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs px-4 md:px-8 py-3.5">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="./teib_logo.svg" alt="ТЕІБ ЛОГО" class="w-10 h-10 object-contain">
+                <div>
+                    <h1 class="font-extrabold text-[#1e3a8a] text-sm leading-tight uppercase tracking-tight">Кафедра ТЕІБ</h1>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Ужгородський національний університет</p>
+                </div>
+            </div>
+            
+            <div class="text-xs font-black uppercase text-[#1e3a8a] bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-xl">
+                Новинна публікація проєкту V4
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 md:px-8 py-6 space-y-6">
+
+        <!-- Integration Alert -->
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 text-white border border-blue-900 rounded-2xl p-4 sm:p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+            <div class="flex items-start gap-3.5">
+                <div class="p-2.5 bg-white/10 rounded-xl text-amber-300 shrink-0">
+                    <span class="text-lg">✨</span>
+                </div>
+                <div>
+                    <h2 class="text-sm font-black uppercase tracking-wider text-amber-300">Адаптовано під сторінку теїб (page_id=1146)</h2>
+                    <p class="text-[12px] text-slate-200 max-w-3xl mt-0.5 font-medium leading-relaxed">
+                        Макет організовано за структурою оригінального сайту: <strong>Ліва частина (75% ширини)</strong> — повністю ваш Освітній Хаб або стаття про досвід країн V4, <strong>Права частина (25% ширини)</strong> — постійна колонка новин кафедр і соціальних панелей.
+                    </p>
+                </div>
+            </div>
+            <a href="https://teib.info/?page_id=1146" target="_blank" class="text-[11px] font-bold text-white hover:text-[#1e3a8a] bg-white/10 hover:bg-white px-3.5 py-2 rounded-lg border border-white/20 transition-all whitespace-nowrap self-start sm:self-center cursor-pointer text-center inline-block">
+                Перейти на сайт
+            </a>
+        </div>
+
+        <!-- 2 Column Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN: News Content (75%) -->
+            <main class="lg:col-span-9 space-y-8">
+
+                <div id="visegrad-banner" class="bg-slate-900 text-white rounded-3xl p-5 md:p-6 border border-slate-800 shadow-lg relative overflow-hidden">
+                    <!-- Geometric accent pattern behind banner -->
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-blue-600/10 blur-2xl rounded-full"></div>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10 text-center sm:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <!-- Elegant Visegrad Logo from file -->
+                            <div class="flex items-center justify-center flex-shrink-0" style="width: 225px; height: 96px;">
+                                <img src="VF_logo.png" alt="Visegrad Fund Logo" class="max-w-full max-h-full object-contain hover:opacity-90 transition-opacity" referrerpolicy="no-referrer">
+                            </div>
+                            <div class="space-y-2 flex-1">
+                                <span class="font-black text-amber-300 text-[10px] sm:text-xs uppercase tracking-widest block text-center">
+                                    ЗА ПІДТРИМКИ INTERNATIONAL VISEGRAD FUND
+                                </span>
+                                <p class="text-slate-300 text-[11.5px] sm:text-xs font-medium leading-relaxed text-left bg-slate-950/20 p-2.5 rounded-xl border border-slate-800/50">
+                                    Міжнародний проєкт “The Positive Charge of Physics Transfer by Non-Formal V4–Ukraine Learning” реалізується на кафедрі ТЕІБ у межах програми Visegrad+ Grants (ID 22510354)
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://www.uzhnu.edu.ua/en/cat/projects-phys_trans" target="_blank" rel="noopener noreferrer" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl text-xs font-black transition-all shadow-md hover:shadow-brand-600/30 whitespace-nowrap cursor-pointer">
+                            Детальніше
+                        </a>
+                    </div>
+                </div>
+                
+                <article class="bg-white rounded-3xl border border-slate-200/60 p-6 sm:p-8 md:p-10 shadow-xs space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500">
+                            <span class="flex items-center gap-1.5 bg-blue-50 text-[#1e3a8a] px-3 py-1 rounded-full uppercase text-[10px] tracking-wider font-black">
+                                Міжнародний Проєкт
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="calendar" class="w-4 h-4 text-slate-400"></i>
+                                <span>7 Листопада 2025</span>
+                            </span>
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                                <span>Кафедра ТЕІБ УжНУ</span>
+                            </span>
+                        </div>
+
+                        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-tight tracking-tight text-left">
+                            Перший міжнародний турнір Náboj Physics в Україні
+                        </h2>
+
+                        <p class="text-sm sm:text-base text-slate-600 font-semibold leading-relaxed border-l-4 border-[#1e3a8a] pl-4 italic text-left">
+                            7 листопада 2025 року в читальній залі Наукової бібліотеки УжНУ відбувся перший в Україні міжнародний командний турнір з фізики для старшокласників Náboj Physics. Подія стала одним із ключових результатів міжнародного проєкту «The Positive Charge of Physics Transfer by Non-Formal V4–Ukraine Learning», який реалізується УжНУ за підтримки Міжнародного Вишеградського фонду.
+                        </p>
+                    </div>
+
+                    <!-- News body sections -->
+                    <div class="space-y-8 pt-4">
+                        
+                        <!-- Page 1 / Section 1 -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                Проведення турніру стало логічним продовженням першого етапу проєкту, під час якого команда УжНУ вивчала досвід партнерських організацій зі Словаччини, Чехії та Польщі щодо організації фізичних змагань та розвитку неформальної освіти для молоді. Отримані під час навчальних візитів знання та напрацьовані матеріали були використані для проведення першого Náboj Physics в Україні. Організаторами заходу виступили кафедра твердотільної електроніки та інформаційної безпеки (ТЕІБ) фізичного факультету УжНУ спільно з міжнародними партнерами проєкту із країн Вишеградської четвірки.
+                            </div>
+                            <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm relative group">
+                                <img src="./Photo_news2/Photo1.png" alt="Урочисте відкриття першого міжнародного турніру Náboj Physics в Україні" class="w-full h-auto max-h-[450px] object-cover" onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-left">
+                                    <span class="text-[9px] sm:text-xs font-black uppercase tracking-widest text-amber-300">Урочисте відкриття першого міжнародного турніру Náboj Physics в Україні</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page 2 / Section 2 -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                Урочисте відкриття провів завідувач кафедри ТЕІБ Василь РІЗАК — доктор фізико-математичних наук, професор, Заслужений діяч науки і техніки України, член Американського фізичного товариства, голова Закарпатського відділення Українського фізичного товариства, академік та керівник Закарпатського осередку Академії технологічних наук України. З вітальними словами до учасників звернулися також директор департаменту освіти і науки, молоді та спорту Закарпатської ОВА Мар’яна МАРУСИНЕЦЬ, заступник декана фізичного факультету УжНУ Василь РУБІШ, менеджерка Міжнародного Вишеградського фонду Єлизавета СИНЕЦЬКА-КУШИК та головний організатор турніру Náboj Physics з Університету Коменського MSc. Jaroslav Valovčan, PhD.
+                            </div>
+                            <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm relative group">
+                                <img src="./Photo_news2/Photo2.png" alt="Учасники першого турніру та хід змагань" class="w-full h-auto max-h-[450px] object-cover object-bottom" onerror="this.src='https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-left">
+                                    <span class="text-[9px] sm:text-xs font-black uppercase tracking-widest text-amber-300">Учасники першого турніру та хід змагань</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page 3 / Section 3 -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                У турнірі взяли участь 18 команд старшокласників із закладів загальної середньої освіти та фахової передвищої освіти Закарпатської області. Після оголошення правил команди розпочали розв’язання турнірних задач, складність яких поступово зростала. Формат змагання вимагав не лише ґрунтовних знань із фізики, а й уміння швидко аналізувати інформацію, працювати в команді, ефективно розподіляти ролі та приймати рішення в умовах обмеженого часу. Саме такий підхід є характерною рисою неформальної освіти, яка поєднує розвиток академічних компетентностей із формуванням важливих soft skills. Важливою особливістю заходу стало активне залучення студентів та аспірантів фізичного факультету УжНУ, які виконували функції волонтерів, координаторів команд і технічних помічників. Такий формат дозволив не лише забезпечити якісну організацію турніру, а й сформувати студентську спільноту майбутніх організаторів фізичних змагань в Україні.
+                            </div>
+                            <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm relative group">
+                                <img src="./Photo_news2/Photo3.png" alt="Неформальна освітня програма для учасників турніру у Музеї науки" class="w-full h-auto max-h-[450px] object-cover" onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-left">
+                                    <span class="text-[9px] sm:text-xs font-black uppercase tracking-widest text-amber-300">Неформальна освітня програма для учасників турніру у Музеї науки</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page 4 / Section 4 -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                Після завершення конкурсної частини для учасників було організовано додаткову освітню програму. Школярі відвідали інтерактивний Музей науки Закарпатського територіального відділення Малої академії наук України, ознайомилися з демонстраційними експонатами та сучасними підходами до популяризації науки. Для педагогів були проведені майстер-класи, демонстраційні експерименти, екскурсії фізичними лабораторіями УжНУ та презентація можливостей Learning Hub «Charge of Physics» як відкритої платформи неформальної фізичної освіти.
+                            </div>
+                            <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm relative group">
+                                <img src="./Photo_news2/Photo4.jpg" alt="Переможці першого турніру Náboj Physics - команда Ужгородського наукового ліцею" class="w-full h-auto max-h-[450px] object-cover" onerror="this.src='https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-left">
+                                    <span class="text-[9px] sm:text-xs font-black uppercase tracking-widest text-amber-300">Переможці першого турніру Náboj Physics - команда Ужгородського наукового ліцею</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page 5 / Section 5 -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                За результатами змагань переможцем першого українського турніру Náboj Physics стала команда Ужгородського наукового ліцею. Серед призерів і команд із найкращими результатами — представники ліцею «Лідер» та Ліцею №3 міста Ужгорода, Мукачівської загальноосвітньої школи №20, а також Ужгородського торговельно-економічного фахового коледжу ДТЕУ. Ці результати стануть основою для формування українських команд, які представлятимуть нашу державу на міжнародному турнірі Fyziklání 2026 у Празі. Таким чином, кращі учасники проєкту отримують можливість продовжити свій шлях у європейському освітньому просторі та познайомитися з найкращими практиками неформальної фізичної освіти країн Вишеградської четвірки.
+                            </div>
+                            <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm relative group">
+                                <img src="./Photo_news2/Photo5.png" alt="Цінні подарунки переможцям турніру за підтримки Вишеградського фонду" class="w-full h-auto max-h-[450px] object-cover" onerror="this.src='https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800'">
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-4 text-white text-left">
+                                    <span class="text-[9px] sm:text-xs font-black uppercase tracking-widest text-amber-300">Цінні подарунки переможцям турніру за підтримки Вишеградського фонду</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 6 (rest of last paragraph) -->
+                        <div class="space-y-4 border-t border-slate-100 pt-6 text-left">
+                            <div class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium">
+                                Проведення першого Náboj Physics в Україні стало важливим кроком у реалізації проєкту та підтвердило ефективність моделі неформальної освіти через командні інтелектуальні змагання. Захід сприяв розвитку мережі партнерств між школами, університетом, органами влади та міжнародними організаціями, а також створив підґрунтя для подальшого розвитку Learning Hub «Charge of Physics», підготовки нових учасників фізичних турнірів і поширення успішного досвіду країн V4 в українському освітньому просторі.
+                            </div>
+
+                            <!-- Short video section -->
+                            <div class="pt-6 border-t border-slate-150">
+                                <p class="italic text-slate-600 font-bold text-xs sm:text-sm mb-4 text-center">
+                                    Короткий перебіг турніру можна переглянути на Youtube каналі Learning Hub "Charge of Physics":
+                                </p>
+                                <div class="w-full max-w-[320px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden border border-slate-200 shadow-md my-4">
+                                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/OoLC1dZnoWQ" title="YouTube Shorts Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Social share block -->
+                    <div class="pt-6 border-t border-slate-150 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-2 text-slate-900 font-extrabold text-xs uppercase tracking-widest">
+                            <i data-lucide="share-2" class="w-4 h-4 text-blue-600"></i>
+                            <span>Поділитися публікацією:</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <!-- Facebook -->
+                            <a href="#" onclick="shareOn('facebook'); return false;" class="p-2.5 bg-[#1877f2] hover:bg-[#1565cd] text-white rounded-xl shadow-md cursor-pointer transition-transform hover:scale-105 active:scale-95 flex items-center justify-center" title="Поділитись у Facebook">
+                                <i data-lucide="facebook" class="w-4.5 h-4.5"></i>
+                            </a>
+                            <!-- X (Twitter) -->
+                            <a href="#" onclick="shareOn('twitter'); return false;" class="p-2.5 bg-slate-900 hover:bg-black text-white rounded-xl shadow-md cursor-pointer transition-transform hover:scale-105 active:scale-95 flex items-center justify-center" title="Поділитись у X (Twitter)">
+                                <i data-lucide="twitter" class="w-4.5 h-4.5"></i>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="#" onclick="shareOn('linkedin'); return false;" class="p-2.5 bg-[#0a66c2] hover:bg-[#004182] text-white rounded-xl shadow-md cursor-pointer transition-transform hover:scale-105 active:scale-95 flex items-center justify-center" title="Поділитись у LinkedIn">
+                                <i data-lucide="linkedin" class="w-4.5 h-4.5"></i>
+                            </a>
+                            <!-- Copy Link -->
+                            <button onclick="copyCurrentLink()" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-250 rounded-xl cursor-pointer transition-transform hover:scale-105 active:scale-95 flex items-center justify-center" title="Копіювати посилання">
+                                <i data-lucide="copy" class="w-4.5 h-4.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </main>
+
+            <!-- RIGHT COLUMN: Sidebar (25%) -->
+            <aside class="lg:col-span-3 space-y-6 text-left">
+                <div class="bg-white border border-slate-200/70 rounded-3xl p-5 sm:p-6 space-y-5 shadow-3xs">
+                    
+                    <div class="space-y-2 pb-4 border-b border-slate-150">
+                        <h4 class="text-xs font-black text-slate-900 uppercase tracking-widest flex items-center gap-1.5">
+                            <i data-lucide="search" class="w-4 h-4 text-[#1e3a8a]"></i> Рубрикатор публікацій
+                        </h4>
+                        <input type="text" placeholder="Пошук новин..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl py-2.5 px-3.5 outline-none font-medium">
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-black text-slate-900 uppercase tracking-widest flex items-center gap-1.5 border-b border-slate-100 pb-2">
+                            <i data-lucide="newspaper" class="w-4 h-4 text-[#1e3a8a]"></i> Останні новини кафедри
+                        </h4>
+                        
+                        <div class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                            <div class="flex gap-3 p-1 rounded-xl hover:bg-slate-50 cursor-pointer">
+                                <div class="w-9 h-9 bg-blue-50 text-[#1e3a8a] rounded-lg flex items-center justify-center shrink-0"><i data-lucide="trophy" class="w-4 h-4"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-xs text-[#1e3a8a] truncate">Поїздка до Праги Fyziklání</h5>
+                                    <p class="text-[10px] text-slate-500 line-clamp-1">Здобуто призові європейські місця за координації партнерів України.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 p-1 rounded-xl hover:bg-slate-50 cursor-pointer">
+                                <div class="w-9 h-9 bg-emerald-50 text-emerald-800 rounded-lg flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-xs text-[#1e3a8a] truncate">Впровадження неформальних методик</h5>
+                                    <p class="text-[10px] text-slate-500 line-clamp-1">Понад 20 ліцеїв країни приєдналися для оновлення експериментів у класах.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-3 border-t border-slate-100">
+                        <h4 class="text-xs font-black text-slate-900 uppercase tracking-widest flex items-center gap-1.5">
+                            <i data-lucide="facebook" class="w-4 h-4 text-blue-600"></i> Facebook Стрічка Хабу
+                        </h4>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                            <p class="text-[10px] text-slate-500 italic text-left">Залишайтеся на зв'язку! Отримуйте анонси турнірів Náboj, дати відвідин лабораторій УжНУ.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white border-t border-slate-800 py-12 px-4 md:px-8 mt-16 text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-800 rounded flex items-center justify-center text-white font-bold">⚡</div>
+                <div>
+                    <p class="font-bold text-slate-200">Освітній Хаб ТЕІБ УжНУ</p>
+                    <p class="text-[10px]">© 2026. Проєкт виконується за підтримки International Visegrad Fund</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast container for notifications -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- JS Slider Logic & Sharing Features -->
+    <script>
+        const photos = [
+            { src: './Photo_news2/Photo1.png', fallback: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800' },
+            { src: './Photo_news2/Photo2.png', fallback: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=80&w=800' },
+            { src: './Photo_news2/Photo3.png', fallback: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800' },
+            { src: './Photo_news2/Photo4.jpg', fallback: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&q=80&w=800' },
+            { src: './Photo_news2/Photo5.png', fallback: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800' }
+        ];
+
+        let currentIndex = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            renderThumbnails();
+        });
+
+        function renderThumbnails() {
+            const container = document.getElementById('gallery-thumbnails');
+            if (!container) return;
+            container.innerHTML = photos.map((photo, idx) => {
+                const isActive = idx === currentIndex;
+                return `
+                    <button onclick="setActivePhoto(${idx})" class="w-16 h-12 rounded-xl border-2 overflow-hidden transition-all duration-200 cursor-pointer hover:opacity-100 shrink-0 ${isActive ? 'border-[#1e3a8a] scale-105 opacity-100' : 'border-slate-200 opacity-60'}" id="thumb-${idx}">
+                        <img src="${photo.src}" alt="Thumbnail" class="w-full h-full object-cover" onerror="this.src='${photo.fallback}'">
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.setActivePhoto = function(idx) {
+            // Remove active style from current thumbnail
+            const prevThumb = document.getElementById(`thumb-${currentIndex}`);
+            if (prevThumb) {
+                prevThumb.classList.remove('border-[#1e3a8a]', 'scale-105', 'opacity-100');
+                prevThumb.classList.add('border-slate-200', 'opacity-60');
+            }
+
+            currentIndex = idx;
+
+            const img = document.getElementById('gallery-scroller-img');
+            const item = photos[currentIndex];
+            if (img && item) {
+                img.src = item.src;
+                img.onerror = () => { img.src = item.fallback; };
+            }
+
+            // Add active style to new thumbnail
+            const nextThumb = document.getElementById(`thumb-${currentIndex}`);
+            if (nextThumb) {
+                nextThumb.classList.remove('border-slate-200', 'opacity-60');
+                nextThumb.classList.add('border-[#1e3a8a]', 'scale-105', 'opacity-100');
+                // Scroll thumbnail into view smoothly
+                nextThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        window.changeSliderSlide = function(offset) {
+            let nextIndex = (currentIndex + offset + photos.length) % photos.length;
+            window.setActivePhoto(nextIndex);
+        }
+
+        // Sharing Functionality
+        window.shareOn = function(platform) {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(document.title);
+            let shareUrl = '';
+            if (platform === 'facebook') {
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+            } else if (platform === 'twitter') {
+                shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
+            } else if (platform === 'linkedin') {
+                shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
+            }
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'width=600,height=450');
+            }
+        }
+
+        window.copyCurrentLink = function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast("Посилання успішно скопійовано у буфер обміну!");
+            }).catch(() => {
+                // Fallback
+                const el = document.createElement('textarea');
+                el.value = window.location.href;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                showToast("Посилання успішно скопійовано у буфер обміну!");
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg border border-slate-800 text-xs font-bold pointer-events-auto flex items-center gap-2 transition-all duration-300 transform scale-90 opacity-0';
+            toast.innerHTML = `<span>✨</span><span>${message}</span>`;
+            container.appendChild(toast);
+            
+            // Force reflow
+            toast.offsetHeight;
+            toast.classList.remove('scale-90', 'opacity-0');
+            toast.classList.add('scale-100', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('scale-100', 'opacity-100');
+                toast.classList.add('scale-90', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

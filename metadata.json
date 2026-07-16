@@ -1,0 +1,6 @@
+{
+  "name": "Освітній Хаб ТЕІБ",
+  "description": "Освітній Хаб ТЕІБ — Charge of Physics та новини неформальної освіти країн V4",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
